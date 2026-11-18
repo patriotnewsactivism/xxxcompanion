@@ -29,14 +29,17 @@ interface ProviderConfig {
  *        (e.g. "https://api.venice.ai/api/v1" with "dolphin-mistral-24b").
  *        Included ONLY when ADULT_CHAT_API_KEY is set; model defaults to
  *        "dolphin-mistral-24b", the endpoint is required.
- *   1. openrouter-adult (OPENROUTER_API_KEY)
+ *   1. xai-grok (XAI_API_KEY)
+ *        Direct xAI endpoint ("https://api.x.ai/v1" with "grok-2-latest"),
+ *        permissive and adult-tolerant for spicy/erotic roleplay.
+ *   2. openrouter-adult (OPENROUTER_API_KEY)
  *        "cognitivecomputations/dolphin-mistral-24b-venice-edition" — the
  *        "Venice: Uncensored" fine-tune, verified live on OpenRouter
  *        (is_moderated: false, ~$0.0002/$0.0009 per token), known to handle
  *        explicit adult roleplay without refusal.
- *   2. openrouter-free (OPENROUTER_API_KEY)
+ *   3. openrouter-free (OPENROUTER_API_KEY)
  *        Free tier model for cost-sensitive fallback.
- *   3-6. cerebras -> groq -> cohere -> mistral.
+ *   4-7. cerebras -> groq -> cohere -> mistral.
  *
  * HONEST FLAG: the mainstream slot 3-6 models are safety-tuned instruct
  * models. They'll generally handle romantic/flirty and consensual-BDSM-
@@ -95,6 +98,15 @@ function buildProviderChain(): ProviderConfig[] {
       apiKeyEnv: "ADULT_CHAT_API_KEY",
       baseUrl: adultEndpoint.replace(/\/+$/, ""),
       model: process.env.ADULT_CHAT_MODEL || "dolphin-mistral-24b",
+    });
+  }
+  const xaiKey = process.env.XAI_API_KEY;
+  if (xaiKey) {
+    providers.push({
+      name: "xai-grok",
+      apiKeyEnv: "XAI_API_KEY",
+      baseUrl: "https://api.x.ai/v1",
+      model: process.env.XAI_CHAT_MODEL || "grok-2-latest",
     });
   }
   providers.push(...BASE_PROVIDERS);

@@ -32,6 +32,7 @@ compatibility.
 - [x] Applied the migration chain through Supabase's transaction pooler (port 6543); retained the lazy build-safe DB client, required SSL for Supabase URLs, disabled prepared statements for transaction mode, and guaranteed client shutdown via `finally`
 - [x] Added and applied `0002_enable_rls`: all 7 public tables have RLS enabled and no anon/authenticated Data API policies because database access is server-side only
 - [x] Verified the live schema: all 7 tables are present with expected column counts (`users` 10, `personas` 24, `conversations` 8, `messages` 7, `memories` 7, `security_events` 6, `user_profiles` 11); Drizzle migration history advanced successfully
+- [x] Replaced placeholder `AGENTS.md` with high-signal repository guide covering package toolchain (bun only, no dev server), Supabase Postgres architecture (lazy client, transaction pooler prepare: false, RLS), dual session auth (cookie vs Surge embed bearer tokens), erotica safety policy, and AI provider chains
 
 ## Session History
 
@@ -40,3 +41,4 @@ compatibility.
 - 2026-09-06: Backend wave 2 — persona/user-profile persistence, greeting seeding, legality-only moderation, adult-first provider chain (migration generated, not applied).
 - 2026-09-06: Committed + pushed erotica wave (`87c51a9`); switched data layer to Supabase Postgres (`postgres-js` + pg dialect, fresh `0000_first_richard_fisk` migration) and added `.env.example`. Typecheck + lint green.
 - 2026-09-06: Set `DATABASE_URL` in `.env.local` (gitignored), reconciled the base/Surge/RLS migration chain, applied it to the Supabase pooler, verified all 7 tables and expected columns via `information_schema`, and finalized transaction-pooler-safe client settings for commit/push.
+- 2026-09-06: Updated `AGENTS.md` with high-signal repository rules, database quirks, dual-auth patterns, and erotica safety policy.
